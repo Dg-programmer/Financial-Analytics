@@ -1,0 +1,12 @@
+{
+  "name": "Cash Flow Lab",
+  "dataColors": [
+    "#2867B2",
+    "#007C78",
+    "#B45B22",
+    "#7767A9"
+  ],
+  "background": "#F2F4F6",
+  "foreground": "#122237",
+  "tableAccent": "#2867B2"
+}

@@ -1,0 +1,427 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ScenarioApiBaseUrl\",\"Scenarios\"]"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ScenarioApiBaseUrl",
+        "kind": "m",
+        "expression": "\"http://127.0.0.1:5174\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = false]",
+        "lineageTag": "a9994e92-9aa2-4f16-a932-523d26f19abf",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Scenarios",
+        "lineageTag": "aae5eee0-f47c-4090-a39b-2a4c9b051ffe",
+        "columns": [
+          {
+            "name": "Scenario ID",
+            "dataType": "string",
+            "lineageTag": "8b9a7057-0ecf-4b16-a901-9cad6b035f5b",
+            "summarizeBy": "none",
+            "sourceColumn": "Scenario ID"
+          },
+          {
+            "name": "Saved at UTC",
+            "dataType": "dateTime",
+            "formatString": "yyyy-mm-dd HH:mm",
+            "lineageTag": "a49018a7-8fa9-4d19-a0ee-b463e171332b",
+            "summarizeBy": "none",
+            "sourceColumn": "Saved at UTC"
+          },
+          {
+            "name": "Tool",
+            "dataType": "string",
+            "lineageTag": "8d78c4ba-43b3-4e26-a85c-9163819c9dfe",
+            "summarizeBy": "none",
+            "sourceColumn": "Tool"
+          },
+          {
+            "name": "Issuer",
+            "dataType": "string",
+            "lineageTag": "1364a3dd-25f6-4014-a455-28fd9d4e0b6a",
+            "summarizeBy": "none",
+            "sourceColumn": "Issuer"
+          },
+          {
+            "name": "Currency",
+            "dataType": "string",
+            "lineageTag": "e665d5cb-785f-4dc0-a31c-8d0d79e7b252",
+            "summarizeBy": "none",
+            "sourceColumn": "Currency"
+          },
+          {
+            "name": "Calculation",
+            "dataType": "string",
+            "lineageTag": "5417eb3d-a369-4640-a8fe-987d3e3e2bef",
+            "summarizeBy": "none",
+            "sourceColumn": "Calculation"
+          },
+          {
+            "name": "Result label",
+            "dataType": "string",
+            "lineageTag": "a85aa1d8-83d0-4245-aaac-7fa2f6d88868",
+            "summarizeBy": "none",
+            "sourceColumn": "Result label"
+          },
+          {
+            "name": "Result",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "fc1f3421-3341-46d3-ab3d-d7fbc821bb72",
+            "summarizeBy": "none",
+            "sourceColumn": "Result"
+          },
+          {
+            "name": "Result type",
+            "dataType": "string",
+            "lineageTag": "d9dc9488-c0b4-452c-a120-7700bd4cf341",
+            "summarizeBy": "none",
+            "sourceColumn": "Result type"
+          },
+          {
+            "name": "Present value",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "fd6cac2a-0b17-4960-a8a4-fc90396ff098",
+            "summarizeBy": "none",
+            "sourceColumn": "Present value"
+          },
+          {
+            "name": "Future value",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "d3e7a4c4-177b-4002-a579-4c4e30e57de6",
+            "summarizeBy": "none",
+            "sourceColumn": "Future value"
+          },
+          {
+            "name": "Payment",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "b72d52b6-3999-4cc2-a179-42d0028e72f8",
+            "summarizeBy": "none",
+            "sourceColumn": "Payment"
+          },
+          {
+            "name": "Annual rate",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "ed897383-97a7-46d9-a2a0-a37b73a0aa18",
+            "summarizeBy": "none",
+            "sourceColumn": "Annual rate"
+          },
+          {
+            "name": "Periods",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "0a3bc311-e7d2-4e4b-aa53-318caef0f347",
+            "summarizeBy": "none",
+            "sourceColumn": "Periods"
+          },
+          {
+            "name": "Bond face value",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "b66c154f-e420-418b-ad0f-5186f0421e24",
+            "summarizeBy": "none",
+            "sourceColumn": "Bond face value"
+          },
+          {
+            "name": "Bond coupon",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "c1bc99af-26c3-4475-afe5-2f704595f5b6",
+            "summarizeBy": "none",
+            "sourceColumn": "Bond coupon"
+          },
+          {
+            "name": "Bond price",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "39a5631e-0070-4a4e-aee6-6b5a3269d7d3",
+            "summarizeBy": "none",
+            "sourceColumn": "Bond price"
+          },
+          {
+            "name": "Bond yield",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "218f6379-501e-4a37-a838-1bb17d78beed",
+            "summarizeBy": "none",
+            "sourceColumn": "Bond yield"
+          },
+          {
+            "name": "Modified duration (years)",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "e360cb6b-3ade-4916-aa5c-b2bb214c3ee6",
+            "summarizeBy": "none",
+            "sourceColumn": "Modified duration (years)"
+          },
+          {
+            "name": "Dividend per share",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "b9f62eac-6e4d-41bd-ab13-213a2df07e0f",
+            "summarizeBy": "none",
+            "sourceColumn": "Dividend per share"
+          },
+          {
+            "name": "Dividend growth",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "03b26ffc-7545-4290-a355-7522f58a51f6",
+            "summarizeBy": "none",
+            "sourceColumn": "Dividend growth"
+          },
+          {
+            "name": "Required return",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "f89bfcd7-bc4c-4593-abb8-049a1a3474c7",
+            "summarizeBy": "none",
+            "sourceColumn": "Required return"
+          },
+          {
+            "name": "Equity value",
+            "dataType": "double",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "lineageTag": "beefcb17-3c56-4f71-a024-bdb7167f90e9",
+            "summarizeBy": "none",
+            "sourceColumn": "Equity value"
+          },
+          {
+            "name": "Mean return",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "12b218bd-a033-490a-a2f7-4d4050b80803",
+            "summarizeBy": "none",
+            "sourceColumn": "Mean return"
+          },
+          {
+            "name": "Sample volatility",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "442bff26-9395-4a09-a854-dfbba6a2be00",
+            "summarizeBy": "none",
+            "sourceColumn": "Sample volatility"
+          },
+          {
+            "name": "Annualized volatility",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "66c91af5-8563-4b21-ab76-a934cf1c2a57",
+            "summarizeBy": "none",
+            "sourceColumn": "Annualized volatility"
+          },
+          {
+            "name": "Total return",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "678918d7-40ee-48a4-a231-673bdc310162",
+            "summarizeBy": "none",
+            "sourceColumn": "Total return"
+          },
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "lineageTag": "6fd815e1-4c1e-4d55-a8f8-5f9fca639358",
+            "summarizeBy": "none",
+            "sourceColumn": "Scenario"
+          },
+          {
+            "name": "Data source",
+            "dataType": "string",
+            "lineageTag": "dd12599b-a5fd-4f25-aa5a-66b20a96de49",
+            "summarizeBy": "none",
+            "sourceColumn": "Data source"
+          },
+          {
+            "name": "Unit",
+            "dataType": "string",
+            "lineageTag": "5e8556f6-45ed-4620-a914-6926e2901011",
+            "summarizeBy": "none",
+            "sourceColumn": "Unit"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Scenario count",
+            "expression": "COALESCE(COUNTROWS('Scenarios'), 0)",
+            "formatString": "#,0",
+            "lineageTag": "9818fd26-489d-49c3-a76f-5c1ced497ea5"
+          },
+          {
+            "name": "Median bond yield",
+            "expression": "MEDIAN('Scenarios'[Bond yield])",
+            "formatString": "0.00%",
+            "lineageTag": "55dd734d-06cd-40d3-a45b-c99b5adae33b"
+          },
+          {
+            "name": "Median modified duration",
+            "expression": "MEDIAN('Scenarios'[Modified duration (years)])",
+            "formatString": "0.00 \"y\"",
+            "lineageTag": "ac0cbea7-f627-4353-a519-1e266176d829"
+          },
+          {
+            "name": "Median annualized volatility",
+            "expression": "MEDIAN('Scenarios'[Annualized volatility])",
+            "formatString": "0.00%",
+            "lineageTag": "b45775ad-a8e9-4098-a841-e83dc52f23ea"
+          },
+          {
+            "name": "Median required return",
+            "expression": "MEDIAN('Scenarios'[Required return])",
+            "formatString": "0.00%",
+            "lineageTag": "f7e825a7-1d70-4c18-af32-8a7262983cfb"
+          },
+          {
+            "name": "Dataset mode",
+            "expression": "CALCULATE(SELECTEDVALUE('Scenarios'[Data source]), REMOVEFILTERS('Scenarios'))",
+            "lineageTag": "ebc56b95-5c48-477b-aad9-1166990ab5bf"
+          },
+          {
+            "name": "Coupon rate",
+            "expression": "AVERAGE('Scenarios'[Bond coupon])",
+            "formatString": "0.00%",
+            "lineageTag": "1a784980-839d-49ec-a0b6-53ec06e1a1ad"
+          },
+          {
+            "name": "Yield to maturity",
+            "expression": "AVERAGE('Scenarios'[Bond yield])",
+            "formatString": "0.00%",
+            "lineageTag": "42b6102d-6b92-4a0c-a2ca-ef1dc940b00d"
+          },
+          {
+            "name": "TVM annual rate",
+            "expression": "AVERAGE('Scenarios'[Annual rate])",
+            "formatString": "0.00%",
+            "lineageTag": "0f762f14-eae5-43d6-ac49-44f896699a18"
+          },
+          {
+            "name": "Average period return",
+            "expression": "AVERAGE('Scenarios'[Mean return])",
+            "formatString": "0.00%",
+            "lineageTag": "2d56e2c0-516c-4a06-a486-38197a07193c"
+          },
+          {
+            "name": "Compound return",
+            "expression": "AVERAGE('Scenarios'[Total return])",
+            "formatString": "0.00%",
+            "lineageTag": "bc7c62ef-f8da-4de1-a065-27f9682431b9"
+          },
+          {
+            "name": "Annualized return volatility",
+            "expression": "AVERAGE('Scenarios'[Annualized volatility])",
+            "formatString": "0.00%",
+            "lineageTag": "6bfd5471-628b-4de7-a488-553bed9beb32"
+          },
+          {
+            "name": "Dividend growth rate",
+            "expression": "AVERAGE('Scenarios'[Dividend growth])",
+            "formatString": "0.00%",
+            "lineageTag": "90fbaf7e-819a-480b-a631-05ee17783727"
+          },
+          {
+            "name": "Required return rate",
+            "expression": "AVERAGE('Scenarios'[Required return])",
+            "formatString": "0.00%",
+            "lineageTag": "9212a0c3-9b07-464b-a40b-9b6e6734d7c2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Scenarios",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    ExpectedColumns = {\"scenario_id\", \"saved_at\", \"tool\", \"issuer\", \"currency\", \"calculation\", \"primary_label\", \"primary_value\", \"primary_unit\", \"pv\", \"fv\", \"pmt\", \"annual_rate_pct\", \"periods\", \"bond_face_value\", \"bond_coupon_pct\", \"bond_price\", \"bond_ytm_pct\", \"bond_duration_years\", \"dividend_per_share\", \"dividend_growth_pct\", \"required_return_pct\", \"equity_value\", \"mean_return_pct\", \"sample_volatility_pct\", \"annualized_volatility_pct\", \"total_return_pct\"},",
+                "    SampleCsv = Text.Combine({",
+                "        \"scenario_id,saved_at,tool,issuer,currency,calculation,primary_label,primary_value,primary_unit,pv,fv,pmt,annual_rate_pct,periods,bond_face_value,bond_coupon_pct,bond_price,bond_ytm_pct,bond_duration_years,dividend_per_share,dividend_growth_pct,required_return_pct,equity_value,mean_return_pct,sample_volatility_pct,annualized_volatility_pct,total_return_pct\",",
+                "        \"\"\"sample-01\"\",\"\"2026-01-12T14:00:00.000Z\"\",\"\"tvm\"\",\"\"Sample time value\"\",\"\"INR\"\",\"\"pv\"\",\"\"Present value\"\",-85072.89962921914,\"\"currency\"\",-85072.89962921914,125000,0,8,5,,,,,,,,,,,,,\",",
+                "        \"\"\"sample-02\"\",\"\"2026-01-13T14:00:00.000Z\"\",\"\"tvm\"\",\"\"Sample time value\"\",\"\"USD\"\",\"\"fv\"\",\"\"Future value\"\",89173.8912780838,\"\"currency\"\",-50000,89173.8912780838,0,7.5,8,,,,,,,,,,,,,\",",
+                "        \"\"\"sample-03\"\",\"\"2026-01-14T14:00:00.000Z\"\",\"\"tvm\"\",\"\"Sample time value\"\",\"\"INR\"\",\"\"pmt\"\",\"\"Payment per period\"\",-28805.45862828842,\"\"currency\"\",200000,0,-28805.45862828842,7.25,10,,,,,,,,,,,,,\",",
+                "        \"\"\"sample-04\"\",\"\"2026-01-15T14:00:00.000Z\"\",\"\"bond\"\",\"\"Sample seven-year bond\"\",\"\"USD\"\",\"\"price\"\",\"\"Bond price\"\",962.5366022896151,\"\"currency\"\",,,,,,1000,6.5,962.5366022896151,7.200000000000001,5.425045845363305,,,,,,,,\",",
+                "        \"\"\"sample-05\"\",\"\"2026-01-16T14:00:00.000Z\"\",\"\"bond\"\",\"\"Sample five-year bond\"\",\"\"USD\"\",\"\"price\"\",\"\"Bond price\"\",1008.6589533412616,\"\"currency\"\",,,,,,1000,5.2,1008.6589533412616,5,4.31604026683916,,,,,,,,\",",
+                "        \"\"\"sample-06\"\",\"\"2026-01-17T14:00:00.000Z\"\",\"\"bond\"\",\"\"Sample ten-year bond\"\",\"\"USD\"\",\"\"price\"\",\"\"Bond price\"\",904.7705527526449,\"\"currency\"\",,,,,,1000,4.8,904.7705527526449,6.1,7.598922119778633,,,,,,,,\",",
+                "        \"\"\"sample-07\"\",\"\"2026-01-18T14:00:00.000Z\"\",\"\"equity\"\",\"\"Sample dividend stock A\"\",\"\"USD\"\",\"\"gordon-growth\"\",\"\"Value per share\"\",23.636363636363637,\"\"currency\"\",,,,,,,,,,,1.25,4,9.5,23.636363636363637,,,,\",",
+                "        \"\"\"sample-08\"\",\"\"2026-01-19T14:00:00.000Z\"\",\"\"equity\"\",\"\"Sample dividend stock B\"\",\"\"USD\"\",\"\"gordon-growth\"\",\"\"Value per share\"\",33.92876712328767,\"\"currency\"\",,,,,,,,,,,2.4,3.2,10.5,33.92876712328767,,,,\",",
+                "        \"\"\"sample-09\"\",\"\"2026-01-20T14:00:00.000Z\"\",\"\"equity\"\",\"\"Sample dividend stock C\"\",\"\"USD\"\",\"\"gordon-growth\"\",\"\"Value per share\"\",14.538461538461538,\"\"currency\"\",,,,,,,,,,,0.9,5,11.5,14.538461538461538,,,,\",",
+                "        \"\"\"sample-10\"\",\"\"2026-01-21T14:00:00.000Z\"\",\"\"returns\"\",\"\"Sample return series A\"\",\"\"USD\"\",\"\"return-statistics\"\",\"\"Geometric mean return\"\",0.8862948050646201,\"\"percent\"\",,,,,,,,,,,,,,,0.9000000000000001,1.8209887424144062,6.308090043745413,5.436998292959709\",",
+                "        \"\"\"sample-11\"\",\"\"2026-01-22T14:00:00.000Z\"\",\"\"returns\"\",\"\"Sample return series B\"\",\"\"USD\"\",\"\"return-statistics\"\",\"\"Geometric mean return\"\",1.140099131956213,\"\"percent\"\",,,,,,,,,,,,,,,1.2,3.7952602018833965,13.147166995212313,7.038558016409311\",",
+                "        \"\"\"sample-12\"\",\"\"2026-01-23T14:00:00.000Z\"\",\"\"returns\"\",\"\"Sample return series C\"\",\"\"USD\"\",\"\"return-statistics\"\",\"\"Geometric mean return\"\",0.5290331805305253,\"\"percent\"\",,,,,,,,,,,,,,,0.5333333333333333,1.0171856598805682,3.523634487287239,3.216477804039704\"",
+                "    }, \"#(lf)\"),",
+                "    ParseCsv = (content as binary) as table =>",
+                "        Table.PromoteHeaders(",
+                "            Csv.Document(content, [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "            [PromoteAllScalars = true]),",
+                "    Normalize = (input as table) as table =>",
+                "        let",
+                "            Selected = Table.SelectColumns(input, ExpectedColumns),",
+                "            ParsedAmounts = Table.TransformColumns(Selected, List.Transform({\"primary_value\", \"pv\", \"fv\", \"pmt\", \"annual_rate_pct\", \"periods\", \"bond_face_value\", \"bond_coupon_pct\", \"bond_price\", \"bond_ytm_pct\", \"bond_duration_years\", \"dividend_per_share\", \"dividend_growth_pct\", \"required_return_pct\", \"equity_value\", \"mean_return_pct\", \"sample_volatility_pct\", \"annualized_volatility_pct\", \"total_return_pct\"},",
+                "                (key) => {key, each if _ = null or _ = \"\" then null else Number.FromText(_, \"en-US\"), type nullable number})),",
+                "            ParsedRates = Table.TransformColumns(ParsedAmounts, List.Transform({\"annual_rate_pct\", \"bond_coupon_pct\", \"bond_ytm_pct\", \"dividend_growth_pct\", \"required_return_pct\", \"mean_return_pct\", \"sample_volatility_pct\", \"annualized_volatility_pct\", \"total_return_pct\"},",
+                "                (key) => {key, each if _ = null then null else _ / 100, type nullable number})),",
+                "            Timestamp = Table.TransformColumns(ParsedRates, {",
+                "                {\"saved_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(_, [Culture = \"en-US\"]), 0)), type datetime}}),",
+                "            TextTypes = Table.TransformColumnTypes(Timestamp, {{\"scenario_id\", type text}, {\"tool\", type text}, {\"issuer\", type text}, {\"currency\", type text}, {\"calculation\", type text}, {\"primary_label\", type text}, {\"primary_unit\", type text}}, \"en-US\")",
+                "        in TextTypes,",
+                "    Fetch = () as nullable table =>",
+                "        let",
+                "            Csv = Web.Contents(ScenarioApiBaseUrl, [RelativePath = \"api/reports/scenarios.csv\", Timeout = #duration(0, 0, 0, 8), IsRetry = true]),",
+                "            Data = Table.Buffer(Normalize(ParseCsv(Csv))),",
+                "            ValidRows = Table.RowCount(Table.SelectRows(Data, each [scenario_id] <> null and [scenario_id] <> \"\" and",
+                "                [saved_at] <> null and [primary_value] <> null and List.Contains({\"tvm\", \"bond\", \"equity\", \"returns\"}, [tool]))),",
+                "            HasErrors = not Table.IsEmpty(Table.SelectRowsWithErrors(Data))",
+                "        in if HasErrors or ValidRows = 0 or ValidRows <> Table.RowCount(Data) then null else Data,",
+                "    Backend = if ScenarioApiBaseUrl = null or Text.Trim(ScenarioApiBaseUrl) = \"\" then null else (try Fetch() otherwise null),",
+                "    Inputs = if Backend = null then Normalize(ParseCsv(Text.ToBinary(SampleCsv, TextEncoding.Utf8))) else Backend,",
+                "    Source = Table.AddColumn(Inputs, \"data_source\", each if Backend = null then \"Illustrative samples\" else \"Saved web app scenarios\", type text),",
+                "    Units = Table.AddColumn(Source, \"unit\", each if [primary_unit] = \"currency\" then [currency] else if [primary_unit] = \"percent\" then \"%\" else [primary_unit], type text),",
+                "    Scenario = Table.AddColumn(Units, \"scenario\", each",
+                "        (if [issuer] = null or [issuer] = \"\" then [primary_label] else [issuer]) & \" · \" &",
+                "        DateTime.ToText([saved_at], [Format = \"MMM d HH:mm\", Culture = \"en-US\"]) & \" · \" & Text.End([scenario_id], 6), type text),",
+                "    Renamed = Table.RenameColumns(Scenario, {{\"scenario_id\", \"Scenario ID\"}, {\"saved_at\", \"Saved at UTC\"}, {\"tool\", \"Tool\"}, {\"issuer\", \"Issuer\"}, {\"currency\", \"Currency\"}, {\"calculation\", \"Calculation\"}, {\"primary_label\", \"Result label\"}, {\"primary_value\", \"Result\"}, {\"primary_unit\", \"Result type\"}, {\"pv\", \"Present value\"}, {\"fv\", \"Future value\"}, {\"pmt\", \"Payment\"}, {\"annual_rate_pct\", \"Annual rate\"}, {\"periods\", \"Periods\"}, {\"bond_face_value\", \"Bond face value\"}, {\"bond_coupon_pct\", \"Bond coupon\"}, {\"bond_price\", \"Bond price\"}, {\"bond_ytm_pct\", \"Bond yield\"}, {\"bond_duration_years\", \"Modified duration (years)\"}, {\"dividend_per_share\", \"Dividend per share\"}, {\"dividend_growth_pct\", \"Dividend growth\"}, {\"required_return_pct\", \"Required return\"}, {\"equity_value\", \"Equity value\"}, {\"mean_return_pct\", \"Mean return\"}, {\"sample_volatility_pct\", \"Sample volatility\"}, {\"annualized_volatility_pct\", \"Annualized volatility\"}, {\"total_return_pct\", \"Total return\"}, {\"scenario\", \"Scenario\"}, {\"data_source\", \"Data source\"}, {\"unit\", \"Unit\"}})",
+                "in",
+                "    Renamed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ]
+  }
+}

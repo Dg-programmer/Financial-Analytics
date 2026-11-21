@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: financial-analytics-cash-flow-lab
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: NODE_VERSION
+        value: "24.22.1"

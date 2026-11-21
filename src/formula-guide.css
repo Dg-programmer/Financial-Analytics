@@ -1,0 +1,95 @@
+.formula-guide {
+  margin-top: 26px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.formula-guide h3 {
+  color: var(--ink);
+  font: 500 clamp(25px, 3.2vw, 33px)/1.08 'Newsreader', Georgia, serif;
+  letter-spacing: -.035em;
+  margin-bottom: 7px;
+}
+
+.formula-guide h4 {
+  color: var(--ink);
+  font-size: 13px;
+  margin: 0 0 3px;
+}
+
+.formula-guide-equations {
+  margin-block: 13px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f2f6ef;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+.formula-guide-equations math {
+  width: max-content;
+  margin: 0;
+  font-size: clamp(18px, 2.3vw, 24px);
+}
+
+.formula-guide-equation-set {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 29px;
+}
+
+.formula-guide-equations > .formula-guide-equation-set { margin-top: 9px; }
+
+.formula-guide-symbols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  column-gap: 19px;
+  margin: 0;
+}
+
+.formula-guide-symbols > div {
+  display: grid;
+  grid-template-columns: 37px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.formula-guide var {
+  color: var(--teal);
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-size: 1.13em;
+  line-height: 1;
+}
+
+.formula-guide-symbols dd { margin: 0; }
+.formula-guide-note { margin-top: 10px; }
+
+.formula-guide-example {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 2px solid #71a595;
+  background: #f8faf5;
+}
+
+.formula-guide-example ol { padding-left: 19px; margin: 0; }
+.formula-guide-example li + li { margin-top: 3px; }
+.formula-guide-example strong { color: var(--ink); overflow-wrap: anywhere; }
+
+.formula-guide-extra { margin-top: 13px; }
+.formula-guide-extra summary { color: var(--teal); cursor: pointer; font-weight: 700; }
+
+:root[data-theme='dark'] .formula-guide-equations { background: var(--control-surface); }
+:root[data-theme='dark'] .formula-guide-example { background: var(--light); }
+
+@media (max-width: 530px) {
+  .formula-guide { margin-top: 20px; padding-block: 14px; }
+  .formula-guide-equations { padding-inline: 9px; }
+  .formula-guide-equation-set { gap: 8px 17px; }
+}
