@@ -100,7 +100,7 @@ function Inputs({ tool, raw, issuer, issuers, onIssuer, onEditIssuer, onChange, 
   return <section className="input-panel" aria-labelledby="inputs-heading">
     <div className="section-heading"><h2 id="inputs-heading">Inputs</h2><button className="plain-button" type="button" onClick={onReset}>Reset inputs</button></div>
     <div className="issuer-control">
-      <div className="field"><label htmlFor="case-issuer">Example issuer</label><select id="case-issuer" value={issuer?.id ?? ''} onChange={(event) => onIssuer(event.target.value)} disabled={!issuers.length}>
+      <div className="field"><div className="issuer-label"><label htmlFor="case-issuer">Issuer</label>{issuer?.kind === 'sample' && <small id="issuer-source">Fictional issuer</small>}</div><select id="case-issuer" aria-describedby={issuer?.kind === 'sample' ? 'issuer-source' : undefined} value={issuer?.id ?? ''} onChange={(event) => onIssuer(event.target.value)} disabled={!issuers.length}>
         {!issuers.length && <option value="">Loading examples…</option>}
         {issuers.map((entry) => <option key={entry.id} value={entry.id}>{entry.name} · {entry.currency}</option>)}
       </select></div>
@@ -115,7 +115,7 @@ function Inputs({ tool, raw, issuer, issuers, onIssuer, onEditIssuer, onChange, 
 
 function ValueTable({ series, currency }) {
   const discounted = series.points.some((point) => Number.isFinite(point.secondary))
-  return <div className="table-scroll"><table className="data-table">
+  return <div className="table-scroll"><table className="data-table value-table">
     <thead><tr><th scope="col">{series.xLabel}</th><th scope="col">{discounted ? 'Cash flow' : series.yLabel}</th>{discounted && <th scope="col">Discounted present value</th>}</tr></thead>
     <tbody>{series.points.map((point, index) => <tr key={`${point.x}-${index}`}><th scope="row">{point.label}</th><td>{formatValue(point.value, series.unit, currency)}</td>{discounted && <td>{formatValue(point.secondary, series.unit, currency)}</td>}</tr>)}</tbody>
   </table></div>
@@ -144,7 +144,7 @@ function Outcome({ result, previousResult, inputs, busy, error, currency, saving
           {!!display.warnings?.length && <ul className="warnings">{display.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
           <Suspense fallback={<div className="chart-placeholder" role="status">Loading chart…</div>}><CashFlowChart points={display.series.points} format={format} formatAxis={formatAxis} title={display.series.label} secondaryLabel={display.tool === 'bond' ? 'Discounted present value' : ''} theme={theme}/></Suspense>
           <FormulaGuide result={display} inputs={result ? inputs : null} currency={currency}/>
-          <details className="result-details"><summary>View chart data</summary><ValueTable series={display.series} currency={currency}/></details>
+          <details className="result-details"><summary>{display.tool === 'bond' ? 'Cash-flow schedule' : 'View chart data'}</summary><ValueTable series={display.series} currency={currency}/></details>
           {display.sensitivity && <details className="result-details"><summary>{display.sensitivity.label}</summary><ValueTable series={display.sensitivity} currency={currency}/></details>}
         </div>
       </div>}
@@ -158,23 +158,23 @@ function scenarioTime(value) {
 
 function History({ history, busy, error, openError, onOpen, onCalculator }) {
   return <section className="secondary-pane" aria-labelledby="history-heading">
-    <div className="section-heading"><div><h2 id="history-heading">Saved scenarios</h2><p>Open an earlier case and change its inputs.</p></div><button type="button" className="secondary-button" onClick={onCalculator}>Open calculators <span aria-hidden="true">↗</span></button></div>
+    <div className="section-heading"><div><h1 id="history-heading">Saved scenarios</h1><p>Reopen a scenario to change its assumptions</p></div><button type="button" className="secondary-button" onClick={onCalculator}>Open calculators</button></div>
     {openError && <p className="error-note" role="alert">{openError}</p>}
     {error ? <p className="error-note" role="alert">{error}</p> : busy && !history.length ? <p className="empty-note" role="status">Loading saved scenarios…</p> : !history.length ? <p className="empty-note">Calculate a result and select Save scenario to keep it here.</p> : <div className="table-scroll"><table className="data-table history-table">
       <thead><tr><th scope="col">Calculator</th><th scope="col">Issuer</th><th scope="col">Result</th><th scope="col">Saved</th><th scope="col"><span className="sr-only">Open</span></th></tr></thead>
-      <tbody>{history.map((item) => <tr key={item.id}><th scope="row">{tools[item.tool]?.short ?? item.tool}</th><td>{item.issuerName}</td><td>{formatValue(item.result.primary.value, item.result.primary.unit, item.currency)}</td><td><time dateTime={item.createdAt}>{scenarioTime(item.createdAt)}</time></td><td><button className="plain-button" type="button" onClick={() => onOpen(item)}>Reopen <span aria-hidden="true">↗</span></button></td></tr>)}</tbody>
+      <tbody>{history.map((item) => <tr key={item.id}><th scope="row">{tools[item.tool]?.short ?? item.tool}</th><td>{item.issuerName}</td><td>{formatValue(item.result.primary.value, item.result.primary.unit, item.currency)}</td><td><time dateTime={item.createdAt}>{scenarioTime(item.createdAt)}</time></td><td><button className="plain-button" type="button" onClick={() => onOpen(item)}>Reopen</button></td></tr>)}</tbody>
     </table></div>}
   </section>
 }
 
 function Research({ config, history, busy, error }) {
   return <section className="secondary-pane" aria-labelledby="research-heading">
-    <div className="section-heading"><div><h2 id="research-heading">Power BI research</h2><p>Compare the scenarios you save in the lab.</p></div>{!error && <span className="research-count">{busy ? 'Refreshing…' : `${history.length} saved`}</span>}</div>
+    <div className="section-heading"><div><h1 id="research-heading">Power BI</h1><p>Compare saved scenarios in the report</p></div>{!error && <span className="research-count">{busy ? 'Refreshing…' : `${history.length} saved`}</span>}</div>
     {error && <p className="error-note" role="alert">{error}</p>}
     {config.powerBiEmbedUrl && <iframe className="power-bi-frame" src={config.powerBiEmbedUrl} title="Published Power BI report" loading="lazy" allowFullScreen/>}
     <div className="research-downloads">
-      <a className="secondary-button" href={config.powerBiProjectUrl} download>Download editable report <span aria-hidden="true">↓</span></a>
-      <a className="secondary-button" href={config.csvUrl} download>Download scenario CSV <span aria-hidden="true">↓</span></a>
+      <a className="primary-button" href={config.powerBiProjectUrl} download>Download editable report</a>
+      <a className="secondary-button" href={config.csvUrl} download>Download scenario CSV</a>
     </div>
     <div className="research-guide"><h3>Refresh the report</h3><ol>
       <li>Save a scenario in the calculator.</li>
@@ -333,7 +333,7 @@ export default function App() {
     <main className="shell lab-main" inert={Boolean(editor)}>
       {view === 'calculator' ? <>
         <nav className="tool-nav" aria-label="Calculators">{toolOrder.map((id) => <button key={id} type="button" className={tool === id ? 'is-active' : ''} aria-pressed={tool === id} onClick={() => chooseTool(id)}>{tools[id].short}</button>)}</nav>
-        <div className="lab-intro"><div><h1>{definition.name}</h1><p>{definition.description}</p></div>{issuer?.kind === 'sample' && <span className="example-badge">Fictional issuer</span>}</div>
+        <div className="lab-intro"><h1>{definition.name}</h1><p>{definition.description}</p></div>
         {issuerError && <div className="issuer-error" role="alert"><p>{issuerError}</p><button className="plain-button" type="button" onClick={() => setIssuerAttempt((attempt) => attempt + 1)}>Retry</button></div>}
         <div className="workbench">
           <Inputs tool={tool} raw={raw} issuer={issuer} issuers={issuers} onIssuer={chooseIssuer} onEditIssuer={(existing) => { closeChat(); setEditor({ issuer: existing }) }} onChange={(key, value) => { setRaw((previous) => ({ ...previous, [key]: value })); setSaveNote(null) }} onReset={() => { setRaw(exampleFor(tool, issuer)); setSaveNote(null) }}/>

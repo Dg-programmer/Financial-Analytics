@@ -3,23 +3,18 @@
   align-items: center;
   justify-content: center;
   align-self: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 5px 9px;
-  border: 1px solid #57716d;
-  border-radius: 4px;
-  background: transparent;
-  color: #e0eee8;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--control-surface);
+  color: var(--secondary);
   white-space: nowrap;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.theme-toggle:hover { background: #2b4947; }
-.theme-toggle:focus-visible { outline-color: #addcca; }
+.theme-toggle:hover { background: var(--control-hover); }
 .theme-toggle svg { display: block; width: 16px; height: 16px; }
-.theme-toggle.theme-toggle-compact { width: 30px; height: 30px; min-height: 0; padding: 0; }
-
-@media (max-width: 460px) {
-  .theme-toggle.theme-toggle-compact { width: 32px; height: 32px; }
-}
+.theme-toggle.theme-toggle-compact { width: 32px; height: 32px; min-height: 0; padding: 0; }

@@ -6,13 +6,13 @@ export const tools = {
   tvm: {
     short: 'TVM',
     name: 'Time value of money',
-    description: 'See how a starting amount and regular payments grow over time.',
+    description: 'Calculate present value, future value, payments, or the interest rate',
     sample: { solveFor: 'fv', pv: -10000, fv: 0, pmt: -1000, rate: 8, periods: 5, frequency: 1, timing: 'end' },
     fields: [
       choice('solveFor', 'Calculate', [['fv', 'Future value'], ['pv', 'Present value'], ['pmt', 'Payment per period'], ['rate', 'Annual interest rate'], ['periods', 'Number of periods']]),
       number('pv', 'Present value', 'money'), number('fv', 'Future value', 'money'), number('pmt', 'Payment per period', 'money'),
       number('rate', 'Annual interest rate', '%'), number('periods', 'Total periods'),
-      choice('frequency', 'Payment frequency', frequencies), choice('timing', 'Payments happen', [['end', 'At the end of a period'], ['begin', 'At the beginning of a period']]),
+      choice('frequency', 'Payment frequency', frequencies), choice('timing', 'Payment timing', [['end', 'End of period'], ['begin', 'Beginning of period']]),
     ],
     hint: 'Use negative amounts for money you pay and positive amounts for money you receive.',
     questions: ['What does this result mean?', 'How does increasing my payment change the result?'],
@@ -20,7 +20,7 @@ export const tools = {
   bond: {
     short: 'Bonds',
     name: 'Bond valuation',
-    description: 'See what a bond is worth today or find the yield at a given price.',
+    description: 'Price a fixed-rate bond or solve for yield to maturity',
     sample: { solveFor: 'price', faceValue: 10000, couponRate: 8, yieldRate: 7, years: 5, frequency: 2, marketPrice: 10000 },
     fields: [
       choice('solveFor', 'Calculate', [['price', 'Bond price'], ['ytm', 'Yield to maturity']]),
@@ -34,7 +34,7 @@ export const tools = {
   equity: {
     short: 'Dividend equity',
     name: 'Dividend equity',
-    description: 'Estimate the value of a share from its dividend and expected growth.',
+    description: 'Estimate share value from dividends and expected growth',
     sample: { dividend: 5, growthRate: 4, requiredReturn: 10 },
     fields: [number('dividend', 'Most recent dividend per share', 'money'), number('growthRate', 'Annual dividend growth', '%'), number('requiredReturn', 'Required annual return', '%')],
     hint: 'The required return must be greater than the expected dividend growth rate.',
@@ -43,7 +43,7 @@ export const tools = {
   returns: {
     short: 'Returns',
     name: 'Investment returns',
-    description: 'Compare an average return with what you earned after compounding.',
+    description: 'Compare average returns, compounded returns, and volatility',
     sample: { returns: [12, -8, 14, 7, 9], periodsPerYear: 1 },
     fields: [
       { key: 'returns', label: 'Returns in order (%)', textarea: true },
